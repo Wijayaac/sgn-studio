@@ -37,11 +37,19 @@ function Header() {
   }, []);
 
   useEffect(() => {
+    // the page can open already scrolled, e.g. at /#contact
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+
+  // links jump within the same page, so the mobile menu has to be closed by hand
+  const closeMenu = () => {
+    headerToggle.current?.setAttribute("aria-expanded", "false");
+    headerNav.current?.setAttribute("data-visible", "false");
+  };
 
   const handleScroll = () => {
     if (!header.current) {
@@ -83,7 +91,7 @@ function Header() {
             </svg>
           </span>
         </button>
-        <nav className={styles["nav"]} data-visible='false' ref={headerNav}>
+        <nav className={styles["nav"]} data-visible='false' ref={headerNav} onClick={closeMenu}>
           <ul className={styles["header__nav"]}>
             <li className={styles["nav__item"]}>
               <a href='/#tentang-kami' className={`${styles["nav__link"]} nav__link`}>
@@ -96,9 +104,9 @@ function Header() {
               </a>
             </li>
             <li className={styles["nav__item"]}>
-              <Link href='/contact' className={`${styles["nav__link"]} nav__link`}>
+              <a href='/#contact' className={`${styles["nav__link"]} nav__link`}>
                 Contact
-              </Link>
+              </a>
             </li>
           </ul>
         </nav>

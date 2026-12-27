@@ -19,7 +19,7 @@ function Portfolio() {
 function Portfolios() {
   return (
     <div className={styles["portfolio-list"]}>
-      <div className={styles["portfolio-item"]}>
+      <div className={styles["portfolio-item"]} data-fade>
         <Image width={720} height={480} src='/portfolios/canggu-main.png' alt='portfolio' />
         <div className={styles["portfolio-text"]}>
           <div>
@@ -28,7 +28,7 @@ function Portfolios() {
           </div>
         </div>
       </div>
-      <div className={styles["portfolio-item"]}>
+      <div className={styles["portfolio-item"]} data-fade>
         <Image width={720} height={480} src='/portfolios/denpasar-main.png' alt='portfolio' />
         <div className={styles["portfolio-text"]}>
           <div>
@@ -37,7 +37,7 @@ function Portfolios() {
           </div>
         </div>
       </div>
-      <div className={styles["portfolio-item"]}>
+      <div className={styles["portfolio-item"]} data-fade>
         <Image width={720} height={480} src='/portfolios/jembrana-main.png' alt='portfolio' />
         <div className={styles["portfolio-text"]}>
           <div>
@@ -46,7 +46,7 @@ function Portfolios() {
           </div>
         </div>
       </div>
-      <div className={styles["portfolio-item"]}>
+      <div className={styles["portfolio-item"]} data-fade>
         <Image width={720} height={480} src='/portfolios/mengwi-main.png' alt='portfolio' />
         <div className={styles["portfolio-text"]}>
           <div>
@@ -55,7 +55,7 @@ function Portfolios() {
           </div>
         </div>
       </div>
-      <div className={styles["portfolio-item"]}>
+      <div className={styles["portfolio-item"]} data-fade>
         <Image width={720} height={480} src='/portfolios/canggu-villa-2.jpeg' alt='portfolio' />
         <div className={styles["portfolio-text"]}>
           <div>
@@ -64,7 +64,7 @@ function Portfolios() {
           </div>
         </div>
       </div>
-      <div className={styles["portfolio-item"]}>
+      <div className={styles["portfolio-item"]} data-fade>
         <Image width={720} height={480} src='/portfolios/canggu-villa-1.jpeg' alt='portfolio' />
         <div className={styles["portfolio-text"]}>
           <div>
@@ -73,7 +73,7 @@ function Portfolios() {
           </div>
         </div>
       </div>
-      <div className={styles["portfolio-item"]}>
+      <div className={styles["portfolio-item"]} data-fade>
         <Image width={720} height={480} src='/portfolios/canggu-main-2.png' alt='portfolio' />
         <div className={styles["portfolio-text"]}>
           <div>
@@ -82,7 +82,7 @@ function Portfolios() {
           </div>
         </div>
       </div>
-      <div className={styles["portfolio-item"]}>
+      <div className={styles["portfolio-item"]} data-fade>
         <Image width={720} height={480} src='/portfolios/kerobokan-main.png' alt='portfolio' />
         <div className={styles["portfolio-text"]}>
           <div>
@@ -91,7 +91,7 @@ function Portfolios() {
           </div>
         </div>
       </div>
-      <div className={styles["portfolio-item"]}>
+      <div className={styles["portfolio-item"]} data-fade>
         <Image width={720} height={480} src='/portfolios/denpasar-backyard.jpeg' alt='portfolio' />
         <div className={styles["portfolio-text"]}>
           <div>
@@ -106,7 +106,7 @@ function Portfolios() {
 // TODO: add ability to filter the portfolio
 function Header() {
   return (
-    <div className={styles["portfolio-header"]}>
+    <div className={styles["portfolio-header"]} data-fade>
       <div>
         <h2>Portfolio</h2>
         <p>Kami sudah mengerjakan banyak project yang dapat menjadi inspirasi anda</p>

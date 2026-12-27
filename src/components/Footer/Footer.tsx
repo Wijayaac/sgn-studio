@@ -9,7 +9,7 @@ function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className={styles.footer}>
-      <div className={styles["footer-wrapper"]}>
+      <div className={styles["footer-wrapper"]} data-fade>
         <div className={styles["column"]}>
           <div className={styles["footer__logo"]}>
             <Image src='/logo-footer.png' width={240} height={80} alt='logo' />
@@ -24,7 +24,11 @@ function Footer() {
         </div>
         <div className={styles["column"]}>
           <p className='h4'>Kontak</p>
-          <p>TEL. +62 812 393 61110 </p>
+          <p>
+            <a href='https://wa.me/6281239361110' target='_blank' rel='noopener noreferrer'>
+              TEL. +62 812 393 61110
+            </a>
+          </p>
           <SocialIcon />
         </div>
       </div>

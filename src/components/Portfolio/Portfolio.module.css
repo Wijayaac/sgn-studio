@@ -24,15 +24,17 @@
 }
 
 .portfolio-list {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(300px, 1fr));
-	gap: 20px;
+	/* masonry: up to 3 columns, none narrower than 200px */
+	columns: 200px 3;
+	column-gap: 20px;
+	margin-top: 24px;
 }
 
 .portfolio-item {
 	position: relative;
 	background-color: transparent;
-	margin: 24px 0;
+	margin-bottom: 20px;
+	break-inside: avoid;
 	transition: background-color 0.3s ease-in-out;
 	height: max-content;
 	cursor: pointer;
@@ -61,6 +63,7 @@
 	transition: all 0.3s ease-in-out;
 }
 
+
 .portfolio-item:hover {
 	background-color: #000;
 }
@@ -71,6 +74,17 @@
 }
 
 @media screen and (max-width: 992px) {
+	.portfolio-item {
+		background-color: #000;
+	}
+
+	.portfolio-text {
+		opacity: 1;
+		background-color: rgba(0, 0, 0, 0.4);
+		visibility: visible;
+		align-items: flex-end;
+	}
+
 	.portfolio-wrapper {
 		padding: 0 25px;
 	}
@@ -80,16 +94,25 @@
 		align-items: flex-start;
 	}
 
-	.portfolio-list {
-		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-	}
-
-	.portfolio-item {
-		margin: 12px 0;
-	}
-
 	.portfolio-text {
 		padding: 10px;
 	}
 
+	.portfolio-item img {
+		height: 250px;
+		object-fit: cover;
+	}
+
+}
+
+/* 60px between sections; the neighbours supply the space above and below */
+@media screen and (max-width: 992px) {
+	.portfolio {
+		margin: 0;
+	}
+
+	/* cancels the last photo's bottom margin */
+	.portfolio-list {
+		margin-bottom: -20px;
+	}
 }

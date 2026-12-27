@@ -86,3 +86,16 @@
 	}
 
 }
+/* the banner is on screen at load, so it fades with CSS */
+@media (prefers-reduced-motion: no-preference) {
+	.banner-content {
+		animation: banner-fade 0.8s ease-out backwards;
+	}
+}
+
+@keyframes banner-fade {
+	from {
+		opacity: 0;
+		translate: 0 24px;
+	}
+}

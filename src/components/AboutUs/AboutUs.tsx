@@ -10,7 +10,7 @@ function AboutUs() {
     <div className={styles.about} id='tentang-kami'>
       <div className={styles["about-background"]}>
         <div className='section'>
-          <div className={`${styles["about-wrapper"]}`}>
+          <div className={styles["about-wrapper"]} data-fade>
             <div className={styles["about-image"]}>
               <Image src='/about-sketch.jpg' alt='About' width={480} height={360} />
             </div>

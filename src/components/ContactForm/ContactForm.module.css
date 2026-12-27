@@ -1,9 +1,30 @@
+.contact {
+	width: 100%;
+	padding: 80px 20px;
+	scroll-margin-top: 40px;
+}
+
+/* the Turnstile widget needs at least 300px inside the form */
+@media screen and (max-width: 992px) {
+	.contact {
+		padding: 60px 16px;
+	}
+
+	.contact .form-wrapper {
+		padding: 30px 20px;
+	}
+}
+
+.intro {
+	text-align: center;
+	margin-bottom: 40px;
+}
+
 .form-wrapper {
 	padding: 40px;
 	background-color: #f5f5f5;
 	max-width: 720px;
 	margin: 0 auto;
-	margin-bottom: 80px;
 }
 
 .form {}

@@ -77,3 +77,9 @@
 	}
 
 }
+
+@media screen and (max-width: 992px) {
+	.footer {
+		padding-top: 60px;
+	}
+}

@@ -77,3 +77,9 @@
 		object-fit: cover;
 	}
 }
+
+@media screen and (max-width: 992px) {
+	.about-background {
+		padding: 60px 0;
+	}
+}

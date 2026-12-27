@@ -61,3 +61,14 @@
 	}
 
 }
+
+/* full-width white box on mobile */
+@media screen and (max-width: 992px) {
+	.cta :global(.section) {
+		padding: 0;
+	}
+
+	.cta-wrapper {
+		padding: 32px 25px;
+	}
+}

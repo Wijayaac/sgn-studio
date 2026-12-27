@@ -131,12 +131,21 @@ ul {
 }
 
 /* header */
-.contact-page .header,
 .confirmation-page .header {
 	background-color: #fff;
 }
 
-.contact-page .nav__link,
 .confirmation-page .nav__link {
 	color: #000;
+}
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+@media screen and (max-width: 992px) {
+	h2 {
+		font-size: 1.75rem;
+	}
 }
