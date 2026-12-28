@@ -14,7 +14,7 @@ function CallToAction() {
             <h2>Butuh konsultasi dahulu ?</h2>
             <p> Hubungi kami kapan saja, kami siap membantu</p>
           </div>
-          <a className={`${styles["cta-cta"]} btn`} href='#contact'>
+          <a className={`${styles["cta-cta"]} btn`} href='/#contact'>
             Hubungi Kami
           </a>
         </div>

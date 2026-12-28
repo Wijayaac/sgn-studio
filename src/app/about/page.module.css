@@ -1,0 +1,71 @@
+.about {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 330px;
+	gap: 80px;
+	padding-top: 130px;
+	padding-bottom: 100px;
+	color: #1d24e8;
+}
+
+.about__studio {
+	max-width: 620px;
+}
+
+.about__est {
+	margin-bottom: 60px;
+	font-size: 1.25rem;
+}
+
+.about__logo {
+	width: 100%;
+	max-width: 560px;
+	height: auto;
+	margin-bottom: 60px;
+}
+
+.about__title {
+	margin-bottom: 1rem;
+}
+
+.about__studio p+p {
+	margin-top: 1rem;
+}
+
+.about__studio div p {
+	max-width: 480px;
+	font-size: 1.125rem;
+}
+
+.about__label {
+	margin-bottom: 1rem;
+	font-size: 1.5rem;
+	font-weight: 400;
+}
+
+.about aside p {
+	text-align: center;
+}
+
+.about__photo {
+	width: 100%;
+	height: auto;
+	margin-bottom: 1.5rem;
+}
+
+.about__role {
+	margin-top: 2.5rem;
+}
+
+@media screen and (max-width: 992px) {
+	.about {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 60px;
+		padding-top: 110px;
+		padding-bottom: 60px;
+	}
+
+	.about__est,
+	.about__logo {
+		margin-bottom: 30px;
+	}
+}

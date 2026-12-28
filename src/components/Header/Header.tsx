@@ -4,6 +4,7 @@ import React, { useRef, useEffect, useState } from "react";
 
 import styles from "./Header.module.css";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 // TODO: Update the logo, navigation
 function Header() {
@@ -12,6 +13,8 @@ function Header() {
   const header = useRef<HTMLElement>(null);
 
   const [isScrolled, setIsScrolled] = useState(false);
+  // only the home page has a dark banner behind the header
+  const isSolid = usePathname() !== "/" || isScrolled;
   useEffect(() => {
     const handleClick = () => {
       if (!headerNav.current && !headerToggle.current) {
@@ -64,11 +67,11 @@ function Header() {
   };
 
   return (
-    <header className={`${styles["header"]} ${isScrolled ? styles["scrolled"] : ""} header`} ref={header}>
+    <header className={`${styles["header"]} ${isSolid ? styles["scrolled"] : ""} header`} ref={header}>
       <div className={styles["header__wrapper"]}>
         <div className={styles["header__logo"]}>
           <Link href='/'>
-            <Image src='/logo-header.png' width={256} height={256} alt='SGN Logo' />
+            <Image src='/logo.png' width={917} height={342} alt='SGN Studio' sizes='96px' priority />
           </Link>
         </div>
         <button className={styles["header__toggle"]} aria-controls='header__nav' aria-expanded='false' ref={headerToggle}>
@@ -94,14 +97,19 @@ function Header() {
         <nav className={styles["nav"]} data-visible='false' ref={headerNav} onClick={closeMenu}>
           <ul className={styles["header__nav"]}>
             <li className={styles["nav__item"]}>
-              <a href='/#tentang-kami' className={`${styles["nav__link"]} nav__link`}>
+              <Link href='/about' className={`${styles["nav__link"]} nav__link`}>
                 Tentang Kami
-              </a>
+              </Link>
             </li>
             <li className={styles["nav__item"]}>
               <a href='/#portfolio' className={`${styles["nav__link"]} nav__link`}>
                 Portfolio
               </a>
+            </li>
+            <li className={styles["nav__item"]}>
+              <Link href='/projects' className={`${styles["nav__link"]} nav__link`}>
+                Studi Kasus
+              </Link>
             </li>
             <li className={styles["nav__item"]}>
               <a href='/#contact' className={`${styles["nav__link"]} nav__link`}>

@@ -1,0 +1,61 @@
+.projects {
+	padding-top: 130px;
+	padding-bottom: 100px;
+}
+
+.projects__lead {
+	max-width: 560px;
+	margin-bottom: 3rem;
+}
+
+.projects__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 50px 30px;
+}
+
+.projects__card {
+	display: flex;
+	flex-direction: column;
+}
+
+.projects__cover {
+	position: relative;
+	display: block;
+	aspect-ratio: 4 / 3;
+	margin-bottom: 1rem;
+	overflow: hidden;
+	background-color: #f4f4f4;
+}
+
+/* the drawings have their own white background, so show them whole */
+.projects__cover img {
+	object-fit: cover;
+	transition: transform .4s ease-in-out;
+}
+
+.projects__card:hover img {
+	transform: scale(1.04);
+}
+
+.projects__meta,
+.projects__type {
+	font-size: 0.875rem;
+	color: #666;
+}
+
+.projects__card :global(.h4) {
+	margin: 0.25rem 0;
+}
+
+@media screen and (max-width: 992px) {
+	.projects {
+		padding-top: 110px;
+		padding-bottom: 60px;
+	}
+
+	.projects__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 40px;
+	}
+}

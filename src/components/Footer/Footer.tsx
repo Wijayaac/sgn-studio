@@ -12,9 +12,10 @@ function Footer() {
       <div className={styles["footer-wrapper"]} data-fade>
         <div className={styles["column"]}>
           <div className={styles["footer__logo"]}>
-            <Image src='/logo-footer.png' width={240} height={80} alt='logo' />
+            <Image src='/logo.png' width={917} height={342} alt='SGN Studio' sizes='160px' />
           </div>
           <div className={styles["footer__text"]}>
+            <p>Arsitektur dan Interior</p>
             <p>© {year} SGN Studio</p>
           </div>
         </div>

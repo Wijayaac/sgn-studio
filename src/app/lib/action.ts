@@ -3,16 +3,35 @@
 import { redirect } from "next/navigation";
 import nodemailer from "nodemailer";
 
+import { BUDGET_RANGES, PROJECT_TYPES } from "./options";
+
 const SEND_FAILED = "Pesan gagal dikirim. Silakan coba lagi atau hubungi kami lewat WhatsApp.";
 
 export async function sendEmail(formData: FormData): Promise<{ error: string }> {
   const field = (key: string) => String(formData.get(key) ?? "").trim();
-  const name = field("name");
+  const firstName = field("firstName");
+  const lastName = field("lastName");
   const email = field("email");
+  const phone = field("phone");
+  const projectType = field("projectType");
+  const budget = field("budget");
   const message = field("message");
+  const name = `${firstName} ${lastName}`;
 
-  if (!name || name.length > 100 || email.length > 200 || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) || message.length > 5000) {
-    return { error: "Mohon periksa kembali nama, email, dan pesan anda." };
+  const isValid =
+    firstName &&
+    lastName &&
+    firstName.length <= 50 &&
+    lastName.length <= 50 &&
+    email.length <= 200 &&
+    /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) &&
+    phone.length <= 30 &&
+    PROJECT_TYPES.includes(projectType) &&
+    (!budget || BUDGET_RANGES.includes(budget)) &&
+    message.length <= 5000;
+
+  if (!isValid) {
+    return { error: "Mohon periksa kembali data yang anda isi." };
   }
 
   if (!(await isHuman(field("cf-turnstile-response")))) {
@@ -32,8 +51,8 @@ export async function sendEmail(formData: FormData): Promise<{ error: string }> 
       from: process.env.SMTP_USERNAME,
       to: "Sgnstudio09@gmail.com",
       replyTo: email,
-      subject: `Message from ${name} <${email}>`,
-      text: `Nama : ${name}\nEmail pengirim: ${email}\nPesan : ${message}`,
+      subject: `${projectType}: ${name}`,
+      text: [`Nama : ${name}`, `Email : ${email}`, `WhatsApp / Telepon : ${phone || "-"}`, `Jenis proyek : ${projectType}`, `Perkiraan anggaran : ${budget || "-"}`, `Pesan : ${message || "-"}`].join("\n"),
     });
   } catch (error) {
     console.error(error);
